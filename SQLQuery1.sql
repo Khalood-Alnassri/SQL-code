@@ -100,14 +100,21 @@ WHERE Fname = 'Said';
 
 DELETE FROM Employees;
 
---
+--add HireDate in Department table
+
+alter table Department 
+   add HireDate date;
 
 --insert data in Department table 
 
-insert into Department ( Dep_name, manage_Ssn)
-     values( 'IT', 24),
-	       ('HR', 26),
-		   ('Software', 25);
+insert into Department ( Dep_name, manage_Ssn, HireDate)
+     values( 'IT', 24, '2018-04-02'),
+	       ('HR', 26, '2013-03-28'),
+		   ('Software', 25, '2000-08-13');
+
+--delete all data in department table
+
+DELETE FROM Department;
 
 -- insert data in locations table
 
@@ -117,6 +124,25 @@ insert into Locations ( depnum, location)
 			( 5, 'Sohar'),
 			( 6, 'Muscat');
 
+--insert data in project table
+
+insert into Project (Pname, City, loc, DN)
+      values( 'C#', 'Sohar', 'Muscat', 14),
+	        ( 'project2', 'sur', 'sohar', 16);
+
+--insert data in Dependent table 
+
+insert into Dependent ( emp_ssn, Depn_name, Gender, Bdate)
+      values(24, 'Noor', 0, '2001-03-11' ),
+	        (25, 'Bader', 1, '2003-09-17'),
+			(26, 'Hoor', 0, '2017-02-22');
+
+--insert data in Emp_project table
+
+insert into Emp_project (Ssn, Ponum, Hours)
+      values(24, 1, 2),
+	        (25, 2, 9),
+			(26, 1, 32);
 
 
 select * from Employees
@@ -125,4 +151,9 @@ select * from Department
 
 select * from Locations
 
+select * from Project
+
+select * from Dependent
+
+select * from Emp_project
 
