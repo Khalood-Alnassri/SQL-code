@@ -14,7 +14,7 @@ Gender bit DEFAULT 0,
 Bdate date,
 Super_ssn int,
 foreign key (Super_ssn) REFERENCES Employees (SSN)
-)
+);
 
 ---------------------------------------------------------------------------------------------------------------------------------
 --Department table
@@ -24,8 +24,8 @@ create table Department
 Dep_num int primary key IDENTITY (1, 1),
 Dep_name nvarchar (30) not null, 
 manage_Ssn int,
-foreign key (manage_Ssn) REFERENCES Employees (SSN),
-)
+foreign key (manage_Ssn) REFERENCES Employees (SSN)
+);
 
 ---------------------------------------------------------------------------------------------------------------------------------
 --Department locations
@@ -48,13 +48,13 @@ Pname nvarchar (50),
 City nvarchar (50),
 loc nvarchar (20),
 DN int,
-foreign key (DN) REFERENCES Department (Dep_num),
-)
+foreign key (DN) REFERENCES Department (Dep_num)
+);
 
 ---------------------------------------------------------------------------------------------------------------------------------
 --Dependent table
 
-create table Dependent
+create table Dependents
 (
 emp_ssn int,
 foreign key (emp_ssn) REFERENCES Employees (SSN),
@@ -62,7 +62,7 @@ Depn_name nvarchar (20),
 Gender bit DEFAULT 0,
 Bdate date,
 primary key (emp_ssn , Depn_name)
-)
+);
 
 --------------------------------------------------------------------------------------------------------------------------------
 -- Emp_project table
@@ -75,11 +75,54 @@ Ponum int,
 foreign key (Ponum) REFERENCES Project (Pnum),
 Hours DECIMAL,
 primary key (Ssn, Ponum)
-)
+);
  
 --------------------------------------------------------------------------------------------------------------------------------
 --add FK of department in employee table
 
 alter table Employees
   add Dnum int foreign key REFERENCES Department (Dep_num)
+
+  --insert data in Employees table
+
+  insert into Employees (Fname, Lname, Gender, Bdate, Super_ssn)
+     values( 'Sara', 'Ahmed', 0, '11-03-1998', null),
+	       ( 'Said', 'Bader', 1, '04-01-2004', null),
+		   ( 'Arwa', 'Ali', 0, '12-05-1992', null);
+
+-- insert superviser
+
+UPDATE Employees
+SET Super_ssn = 24
+WHERE Fname = 'Said';
+
+--delete all data in Employees table
+
+DELETE FROM Employees;
+
+--
+
+--insert data in Department table 
+
+insert into Department ( Dep_name, manage_Ssn)
+     values( 'IT', 24),
+	       ('HR', 26),
+		   ('Software', 25);
+
+-- insert data in locations table
+
+insert into Locations ( depnum, location)
+      values( 4, 'Muscat'),
+	        ( 4, 'Nazwa'),
+			( 5, 'Sohar'),
+			( 6, 'Muscat');
+
+
+
+select * from Employees
+
+select * from Department
+
+select * from Locations
+
 
